@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scentora - Premium Scented Candles</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <ul>
+            <li class="logo">Scentora</li>
+            <div class="nav-links">
+                <li><a href="#" onclick="showPage('home')">Home</a></li>
+                <li><a href="#" onclick="showPage('products')">Products</a></li>
+                <li><a href="#" onclick="showPage('contact')">Contact Us</a></li>
+                <li><a href="#" onclick="showPage('cart')">Cart (<span id="cart-count">0</span>)</a></li>
+            </div>
+        </ul>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <div id="home" class="page active">
+        <div class="hero">
+            <h1>Welcome to Scentora</h1>
+            <p>Illuminate Your Space with Luxury Scented Candles</p>
+            <a href="#" class="btn" onclick="showPage('products')">Shop Now</a>
+        </div>
+        <div class="container">
+            <h2>Why Choose Scentora?</h2>
+            <p style="text-align: center; max-width: 800px; margin: 2rem auto; font-size: 1.1rem; color: #666;">
+                Our hand-poured candles are crafted with premium soy wax and infused with exquisite fragrances. 
+                Each candle is designed to transform your space into a sanctuary of warmth and tranquility.
+            </p>
+        </div>
+        <div id="extraInfo" class="container hidden-section">
+            <h2>Our Candle Promise</h2>
+            <p style="text-align:center;">We use 100% natural soy wax, lead-free wicks, and eco-friendly packaging to ensure a clean and sustainable burn.</p>
+        </div>
+        <div id="offers" class="container">
+            <h2>Christmas & New Year Special Offers</h2>
+            <p style="text-align:center;">Enjoy festive discounts, limited-edition fragrances, and gift hamperscrafted specially for the holiday season.</p>
+        </div>
+        <button class="btn" onclick="toggleInfo()">Show / Hide More Info</button>
+    </div>
+
+    <!-- PRODUCTS PAGE -->
+    <div id="products" class="page">
+        <div class="container">
+            <h2>Our Collection</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-img">
+                        <img src="vanilla.jpg" alt="Vanilla Dream Candle">
+                    </div>
+                    <div class="product-info">
+                        <h3>Vanilla Dream</h3>
+                        <p>Warm vanilla with hints of caramel</p>
+                        <div class="product-price">$24.99</div>
+                        <button class="btn" onclick="addToCart('Vanilla Dream', 24.99)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">🕯️</div>
+                    <div class="product-info">
+                        <h3>Christmas Spice</h3>
+                        <p>Festive blend of cinnamon, orange & clove</p>
+                        <div class="product-price">$29.99</div>
+                        <button class="btn" onclick="addToCart('Christmas Spice', 29.99)">Add to Cart</button>
+                    </div>
+                </div>
+
+                <div class="product-card">
+                    <div class="product-img">🕯️</div>
+                    <div class="product-info">
+                        <h3>Lavender Bliss</h3>
+                        <p>Calming lavender and chamomile</p>
+                        <div class="product-price">$22.99</div>
+                        <button class="btn" onclick="addToCart('Lavender Bliss', 22.99)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">🕯️</div>
+                    <div class="product-info">
+                        <h3>Ocean Breeze</h3>
+                        <p>Fresh ocean air and sea salt</p>
+                        <div class="product-price">$26.99</div>
+                        <button class="btn" onclick="addToCart('Ocean Breeze', 26.99)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">🕯️</div>
+                    <div class="product-info">
+                        <h3>Cinnamon Spice</h3>
+                        <p>Warm cinnamon and clove</p>
+                        <div class="product-price">$23.99</div>
+                        <button class="btn" onclick="addToCart('Cinnamon Spice', 23.99)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">🕯️</div>
+                    <div class="product-info">
+                        <h3>Rose Garden</h3>
+                        <p>Delicate rose petals and jasmine</p>
+                        <div class="product-price">$27.99</div>
+                        <button class="btn" onclick="addToCart('Rose Garden', 27.99)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="product-card">
+                    <div class="product-img">🕯️</div>
+                    <div class="product-info">
+                        <h3>Pine Forest</h3>
+                        <p>Fresh pine and cedarwood</p>
+                        <div class="product-price">$25.99</div>
+                        <button class="btn" onclick="addToCart('Pine Forest', 25.99)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT PAGE -->
+    <div id="contact" class="page">
+        <div class="container">
+            <h2>Contact Us</h2>
+            <div class="contact-form">
+                <form onsubmit="handleContact(event)">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="button" class="btn" onclick="clearForm()">Clear Form</button>
+                    <p id="thankYouMsg" style="color: green; display: none; margin-top: 10px;">Thank you for your feedback!</p>
+                    <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART PAGE -->
+    <div id="cart" class="page">
+        <div class="container">
+            <h2>Shopping Cart</h2>
+            <div class="cart-container">
+                <div id="cart-items"></div>
+                <div id="cart-summary" style="display: none;">
+                    <div class="cart-summary">
+                        <div class="summary-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Tax (10%):</span>
+                            <span id="tax">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Shipping:</span>
+                            <span id="shipping">$5.00</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Total:</span>
+                            <span id="total">$0.00</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Discount:</span>
+                            <span id="discount">$0.00</span>
+                        </div>
+                        <button class="btn" style="width: 100%; margin-top: 1rem;" onclick="checkout()">Checkout</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Scentora. All rights reserved. | Handcrafted with love</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
